@@ -3969,7 +3969,7 @@
   "txCurrencyLabel": "Currency",
   "txRateLabel": "Rate",
   "transactionDoubleTapHint": "Double tap",
-  "transactionSavedNextCategory": "Saved. Choose another category.",
+  "transactionSavedNextCategory": "Saved. You can keep adding.",
   "txConvertedPreview": "≈ {amount} {currency}",
   "@txConvertedPreview": {
     "placeholders": {

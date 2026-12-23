@@ -20,8 +20,9 @@ import '../../../../utils/category_utils.dart';
 import '../../../../utils/shared_ledger_picker_filter.dart';
 import '../../../shared/resources/bindings/recording_category_icon.dart';
 
-final recordingCategoriesProvider = FutureProvider.family<List<Category>,
-    ({int ledgerId, String kind})>((ref, query) async {
+final recordingCategoriesProvider =
+    FutureProvider.family<List<Category>, ({int ledgerId, String kind})>(
+        (ref, query) async {
   ref.watch(categoryListRefreshProvider);
   ref.watch(sharedResourceRefreshProvider);
   ref.watch(syncGenerationProvider);
@@ -117,6 +118,9 @@ class RecordingCategorySection extends ConsumerStatefulWidget {
       required this.kind,
       required this.selectedId,
       required this.onSelected,
+      this.initialExpandedId,
+      this.initialHasExpansionOverride = false,
+      this.onExpansionChanged,
       this.preferredColumns = 4,
       this.moreInDetails,
       this.showAll = false});
@@ -124,6 +128,10 @@ class RecordingCategorySection extends ConsumerStatefulWidget {
   final String kind;
   final int? selectedId;
   final ValueChanged<Category> onSelected;
+  final int? initialExpandedId;
+  final bool initialHasExpansionOverride;
+  final void Function(int? expandedId, bool hasExpansionOverride)?
+      onExpansionChanged;
   final int preferredColumns;
   final ValueNotifier<VoidCallback?>? moreInDetails;
   final bool showAll;
@@ -145,6 +153,21 @@ class _RecordingCategorySectionState
   int? _revealedParent, _revealedChild, _revealedChildIndex;
   bool _fallbackPending = false;
   VoidCallback? _detailsAction;
+
+  @override
+  void initState() {
+    super.initState();
+    _expandedId = widget.initialExpandedId;
+    _hasExpansionOverride = widget.initialHasExpansionOverride;
+  }
+
+  void _setExpansion(int? expandedId, {required bool override}) {
+    setState(() {
+      _expandedId = expandedId;
+      _hasExpansionOverride = override;
+    });
+    widget.onExpansionChanged?.call(expandedId, override);
+  }
 
   void _placeMoreInDetails(bool show) {
     final target = widget.moreInDetails;
@@ -273,10 +296,7 @@ class _RecordingCategorySectionState
                       }))),
     );
     if (result != null && mounted) {
-      setState(() {
-        _expandedId = result.parentId;
-        _hasExpansionOverride = true;
-      });
+      _setExpansion(result.parentId, override: true);
       widget.onSelected(result);
     }
   }
@@ -415,24 +435,15 @@ class _RecordingCategorySectionState
         ),
         onTap: () {
           if (!hasChildren) {
-            setState(() {
-              _expandedId = null;
-              _hasExpansionOverride = true;
-            });
+            _setExpansion(null, override: true);
             widget.onSelected(category);
           } else if (!canExpand) {
             unawaited(_more(initialParent: category.id));
           } else if (widget.selectedId == category.id &&
               expandedId == category.id) {
-            setState(() {
-              _expandedId = null;
-              _hasExpansionOverride = true;
-            });
+            _setExpansion(null, override: true);
           } else {
-            setState(() {
-              _expandedId = category.id;
-              _hasExpansionOverride = true;
-            });
+            _setExpansion(category.id, override: true);
             widget.onSelected(category);
           }
         },

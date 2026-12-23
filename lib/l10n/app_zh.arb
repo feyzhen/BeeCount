@@ -3688,7 +3688,7 @@
   "txCurrencyLabel": "币种",
   "txRateLabel": "汇率",
   "transactionDoubleTapHint": "双击再记",
-  "transactionSavedNextCategory": "已保存，请选下一笔分类",
+  "transactionSavedNextCategory": "已保存，可继续记下一笔",
   "txConvertedPreview": "≈ {amount} {currency}",
   "@txConvertedPreview": {
     "placeholders": {

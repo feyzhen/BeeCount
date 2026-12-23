@@ -15055,7 +15055,7 @@ abstract class AppLocalizations {
   /// No description provided for @transactionSavedNextCategory.
   ///
   /// In en, this message translates to:
-  /// **'Saved. Choose another category.'**
+  /// **'Saved. You can keep adding.'**
   String get transactionSavedNextCategory;
 
   /// No description provided for @txConvertedPreview.

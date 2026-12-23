@@ -8001,7 +8001,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transactionDoubleTapHint => 'Double tap';
 
   @override
-  String get transactionSavedNextCategory => 'Saved. Choose another category.';
+  String get transactionSavedNextCategory => 'Saved. You can keep adding.';
 
   @override
   String txConvertedPreview(Object amount, Object currency) {

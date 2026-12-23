@@ -412,12 +412,54 @@ void main() {
             .widget<Text>(find.byKey(const ValueKey('recording-amount')))
             .data,
         '0.00');
-    await category(tester, foodId);
-    await category(tester, lunchId);
+    expect(
+        tester
+            .widget<AmountEditorSheet>(find.byType(AmountEditorSheet))
+            .categoryId,
+        lunchId);
+    expect(
+        tester
+            .widget<RecordingCategorySection>(
+                find.byType(RecordingCategorySection))
+            .selectedId,
+        lunchId);
     await key(tester, '9');
     await press(tester, 'recording-save');
     await tester.pumpAndSettle();
-    expect(await db.select(db.transactions).get(), hasLength(3));
+    final savedNext = await db.select(db.transactions).get();
+    expect(savedNext, hasLength(3));
+    expect(savedNext.last.categoryId, lunchId);
+    expect(tester.takeException(), isNull);
+  });
+
+  recordingTest('父分类展开二级后连续再记一笔保持展开，主动收起后保持收起', (tester) async {
+    await open(tester);
+    await key(tester, '8');
+    await category(tester, foodId);
+    expect(find.byType(RecordingSubcategoryGrid), findsOneWidget);
+    expect(find.byKey(ValueKey('recording-category-$lunchId')), findsOneWidget);
+
+    await press(tester, 'recording-save-next');
+    await tester.pumpAndSettle();
+    expect(await db.select(db.transactions).get(), hasLength(1));
+    expect(
+        tester
+            .widget<RecordingCategorySection>(
+                find.byType(RecordingCategorySection))
+            .selectedId,
+        foodId);
+    expect(find.byType(RecordingSubcategoryGrid), findsOneWidget);
+    expect(find.byKey(ValueKey('recording-category-$lunchId')), findsOneWidget);
+
+    await category(tester, foodId);
+    expect(find.byType(RecordingSubcategoryGrid), findsNothing);
+    await key(tester, '9');
+    await press(tester, 'recording-save-next');
+    await tester.pumpAndSettle();
+    final saved = await db.select(db.transactions).get();
+    expect(saved, hasLength(2));
+    expect(saved.every((tx) => tx.categoryId == foodId), isTrue);
+    expect(find.byType(RecordingSubcategoryGrid), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -868,7 +910,13 @@ void main() {
     await press(tester, 'recording-save-next');
     await tester.pumpAndSettle();
     expect(parents().take(3), ['餐饮', '购物', '交通']);
-    expect(tester.widget<AmountEditorSheet>(editor).categoryId, isNull);
+    expect(tester.widget<AmountEditorSheet>(editor).categoryId, lunchId);
+    expect(
+        tester
+            .widget<RecordingCategorySection>(
+                find.byType(RecordingCategorySection))
+            .selectedId,
+        lunchId);
     await capture(tester, 'category-sort-next');
     final transactions = await db.select(db.transactions).get();
     final saved = transactions.singleWhere((tx) => tx.note == '分类排序前的草稿');
