@@ -8028,7 +8028,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transactionDoubleTapHint => '双击再记';
 
   @override
-  String get transactionSavedNextCategory => '已保存，请选下一笔分类';
+  String get transactionSavedNextCategory => '已保存，可继续记下一笔';
 
   @override
   String txConvertedPreview(Object amount, Object currency) {
@@ -19795,7 +19795,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get transactionDoubleTapHint => '雙擊再記';
 
   @override
-  String get transactionSavedNextCategory => '已儲存，請選下一筆分類';
+  String get transactionSavedNextCategory => '已儲存，可繼續記下一筆';
 
   @override
   String txConvertedPreview(Object amount, Object currency) {

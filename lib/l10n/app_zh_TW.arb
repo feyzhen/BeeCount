@@ -3535,7 +3535,7 @@
     "transactionCopyAction": "複製為新交易",
     "transactionCopyUnavailable": "無法複製這筆交易，請檢查帳本和存取權限。",
     "transactionDoubleTapHint": "雙擊再記",
-    "transactionSavedNextCategory": "已儲存，請選下一筆分類",
+    "transactionSavedNextCategory": "已儲存，可繼續記下一筆",
     "voiceMicPermissionRestricted": "裝置管理原則限制了麥克風權限",
     "customIconCompressFailed": "圖片壓縮失敗",
     "customIconFileMissing": "圖片檔案不存在",

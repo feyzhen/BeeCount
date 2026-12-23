@@ -116,6 +116,8 @@ class TransactionEditorPage extends ConsumerStatefulWidget {
 class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
   late int _selectedType;
   Category? _cardCategory;
+  int? _categoryExpandedId;
+  bool _categoryExpansionOverride = false;
   GlobalKey<AmountEditorSheetState> _cardEditorKey =
       GlobalKey<AmountEditorSheetState>();
   final _transferEditorKey = GlobalKey<TransferFormState>();
@@ -316,6 +318,14 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
                                     kind: kind,
                                     preferredColumns: preferredColumns,
                                     selectedId: _cardCategory?.id,
+                                    initialExpandedId: _categoryExpandedId,
+                                    initialHasExpansionOverride:
+                                        _categoryExpansionOverride,
+                                    onExpansionChanged:
+                                        (expandedId, hasOverride) {
+                                      _categoryExpandedId = expandedId;
+                                      _categoryExpansionOverride = hasOverride;
+                                    },
                                     moreInDetails: _moreCategoriesFallback,
                                     onSelected: (category) => setState(() {
                                           _cardCategory = category;
@@ -388,6 +398,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       _cardLedgerId = ledgerId;
       _cardInitialAccountId = accountId;
       _cardCategory = null;
+      _categoryExpandedId = null;
+      _categoryExpansionOverride = false;
       _cardDirty = false;
       _cardReset = true;
       _cardInitialDate = DateTime.now();
@@ -449,6 +461,8 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
     setState(() {
       _selectedType = index;
       _cardCategory = null;
+      _categoryExpandedId = null;
+      _categoryExpansionOverride = false;
       _cardDirty = crossesTransfer ? false : hadChanges;
     });
   }
@@ -505,7 +519,6 @@ class _TransactionEditorPageState extends ConsumerState<TransactionEditorPage> {
       setState(() {
         _cardEditorKey = GlobalKey<AmountEditorSheetState>();
         _cardReset = true;
-        _cardCategory = null;
         _cardDirty = false;
         _retryTransactionId = null;
         _cardInitialDate = DateTime.now();
